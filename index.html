@@ -114,7 +114,11 @@
   .body > .col { grid-column: 2; }
   p { margin: 0 0 16px; color: #c3ccd9; }
   .about p { font-size: 18px; max-width: 42em; }
-  .about p strong { color: var(--text); font-weight: 600; }
+  .about p strong, .about li strong { color: var(--text); font-weight: 600; }
+  .about h3.sub { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--accent); font-weight: 500; margin: 30px 0 12px; }
+  .about ul.plain { list-style: none; margin: 0 0 26px; padding: 0; max-width: 46em; }
+  .about ul.plain li { position: relative; padding: 10px 0 10px 22px; border-top: 1px dashed var(--line); color: #c3ccd9; font-size: 16.5px; }
+  .about ul.plain li::before { content: ""; position: absolute; left: 2px; top: 21px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
 
   .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
   .card {
@@ -255,9 +259,24 @@
     <div class="wrap">
       <div class="head reveal"><div class="idx">01 / About</div><h2>Engineering first, with a reason behind it.</h2></div>
       <div class="body"><div class="col reveal">
-        <p>I am an AI Engineer with a Bachelor of Science in Computer Science from Riphah International University. Since 2022 I have worked on large language model applications: <strong>multi-agent systems, retrieval-augmented generation, knowledge graphs and self-hosted model serving</strong>.</p>
-        <p>My interest is in what happens after the demonstration. I measure whether a system is accurate, how much it costs to run, and whether another system can rely on its output.</p>
-        <p>That practical work now points at one question: <strong>can a small, offline AI tutor give a child in a refugee camp a real education?</strong> I founded NET (Neural Education Technology) to find out, and I want deeper training in artificial intelligence to do it properly.</p>
+        <p>I'm an AI Engineer with 4+ years across software engineering and applied AI. I build and ship LLM applications, agentic AI systems and RAG pipelines, and I care most about what happens after the demo: cost, latency, and whether the output can be trusted by the system that consumes it.</p>
+        <h3 class="sub">What I work on</h3>
+        <ul class="plain">
+          <li><strong>Agentic AI:</strong> multi-agent systems with LangGraph, CrewAI and AutoGen, function calling, tool use, and Model Context Protocol (MCP) integrations</li>
+          <li><strong>RAG and search:</strong> GraphRAG, knowledge graphs, hybrid search, semantic caching and retrieval evaluation</li>
+          <li><strong>LLM serving and LLMOps:</strong> self-hosted inference with vLLM, constrained decoding with xgrammar for reliable structured output, and DSPy prompt optimization</li>
+          <li><strong>Product engineering:</strong> Python and FastAPI backends, Next.js frontends, Docker deployment</li>
+        </ul>
+        <h3 class="sub">Some results I've delivered</h3>
+        <ul class="plain">
+          <li>Cut token costs by 40% with DSPy prompt optimization on multi-agent systems</li>
+          <li>Multi-hop reasoning across 100K+ documents in under 2 seconds with GraphRAG</li>
+          <li>99.8% structured-output schema compliance on self-hosted LLM inference</li>
+          <li>Sub-100ms retrieval with hybrid search and semantic caching</li>
+        </ul>
+        <p>Right now I'm co-founder of Zivo, where we're building RoutePilot, a multi-tenant route-planning platform for delivery van fleets in Ireland. We build with AI coding agents behind strict code review and CI gates, with 4,000+ automated tests.</p>
+        <p>I'm also the founder of NET (Neural Education Technology), an initiative to bring AI tutors to learners in refugee camps and underserved communities.</p>
+        <p>I'm open to AI Engineer roles working on LLM applications, agentic systems and applied AI at scale. The best way to reach me is a LinkedIn message.</p>
       </div></div>
     </div>
   </section>
