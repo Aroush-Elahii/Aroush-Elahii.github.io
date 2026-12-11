@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aroush Elahi | AI Engineer</title>
+<meta name="description" content="Aroush Elahi is an AI Engineer working on agentic AI systems, retrieval-augmented generation and AI for education in low-resource settings.">
+<meta property="og:title" content="Aroush Elahi | AI Engineer">
+<meta property="og:description" content="Agentic AI systems, retrieval-augmented generation and AI for education in low-resource settings.">
+<meta property="og:type" content="website">
+<style>
+  :root {
+    --bg: #06080c;
+    --panel: #0c1017;
+    --line: #1b2330;
+    --text: #e8edf4;
+    --muted: #8b97a8;
+    --accent: #5ee6ff;
+    --accent2: #8f7bff;
+    --mono: ui-monospace, "SF Mono", "Cascadia Code", Consolas, "Liberation Mono", Menlo, monospace;
+    --sans: "Inter", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font-family: var(--sans); font-size: 16px; line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px; opacity: .28;
+    -webkit-mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+            mask-image: radial-gradient(ellipse 90% 60% at 50% 0%, #000 30%, transparent 75%);
+  }
+  body::after {
+    content: ""; position: fixed; z-index: -1; pointer-events: none;
+    width: 720px; height: 720px; right: -220px; top: -260px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(94,230,255,.16), rgba(143,123,255,.08) 45%, transparent 70%);
+    filter: blur(10px);
+  }
+  a { color: inherit; text-decoration: none; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  .wrap { width: min(1080px, 100% - 48px); margin: 0 auto; }
+
+  /* nav */
+  header.nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(6,8,12,.72); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .logo { font-family: var(--mono); font-size: 14px; letter-spacing: .12em; }
+  .logo span { color: var(--accent); }
+  nav ul { display: flex; gap: 28px; list-style: none; margin: 0; padding: 0; }
+  nav a { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); transition: color .2s; }
+  nav a:hover { color: var(--accent); }
+
+  /* hero */
+  .hero { padding: 96px 0 72px; }
+  .hero .wrap.split { display: grid; grid-template-columns: 1.25fr .75fr; gap: 64px; align-items: center; }
+  .eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--accent); display: flex; align-items: center; gap: 10px; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
+  h1 { font-size: clamp(44px, 7vw, 84px); line-height: 1.02; letter-spacing: -.035em; margin: 18px 0 20px; font-weight: 650; }
+  h1 em { font-style: normal; background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lede { font-size: clamp(17px, 1.6vw, 20px); color: #c3ccd9; max-width: 34em; margin: 0 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; text-transform: uppercase;
+    padding: 13px 20px; border: 1px solid var(--line); border-radius: 999px; color: var(--text);
+    display: inline-flex; align-items: center; gap: 9px; transition: border-color .2s, color .2s, background .2s, transform .2s;
+  }
+  .btn:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #031017; border-color: var(--accent); font-weight: 600; }
+  .btn.primary:hover { background: #8ef0ff; color: #031017; }
+  .btn svg { width: 15px; height: 15px; fill: currentColor; }
+
+  .portrait { position: relative; justify-self: end; width: min(340px, 100%); }
+  .portrait img {
+    display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 62%;
+    border-radius: 22px; border: 1px solid var(--line); filter: saturate(.92) contrast(1.03);
+  }
+  .portrait::before {
+    content: ""; position: absolute; inset: -1px; border-radius: 23px; padding: 1px; pointer-events: none;
+    background: linear-gradient(140deg, var(--accent), transparent 35%, transparent 65%, var(--accent2));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor; mask-composite: exclude;
+  }
+  .portrait::after {
+    content: ""; position: absolute; z-index: -1; inset: 18% -8% -8% 18%; border-radius: 30px;
+    background: radial-gradient(circle at 70% 70%, rgba(143,123,255,.35), transparent 65%); filter: blur(30px);
+  }
+  .tag {
+    position: absolute; left: -18px; bottom: 26px; font-family: var(--mono); font-size: 11px; letter-spacing: .1em;
+    text-transform: uppercase; background: rgba(12,16,23,.92); border: 1px solid var(--line); border-radius: 10px; padding: 9px 13px; color: var(--muted);
+  }
+  .tag b { color: var(--text); font-weight: 500; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 18px; margin-top: 72px; background: rgba(12,16,23,.6); }
+  .stat { padding: 24px 26px; border-right: 1px solid var(--line); }
+  .stat:last-child { border-right: 0; }
+  .stat .n { font-size: 30px; font-weight: 650; letter-spacing: -.02em; }
+  .stat .l { font-size: 13px; color: var(--muted); line-height: 1.45; margin-top: 4px; }
+
+  /* sections */
+  section { padding: 84px 0; border-top: 1px solid var(--line); }
+  .head { display: grid; grid-template-columns: 220px 1fr; gap: 40px; margin-bottom: 40px; align-items: baseline; }
+  .idx { font-family: var(--mono); font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+  h2 { font-size: clamp(28px, 3.4vw, 40px); letter-spacing: -.025em; line-height: 1.12; margin: 0; font-weight: 620; }
+  .body { display: grid; grid-template-columns: 220px 1fr; gap: 40px; }
+  .body > .col { grid-column: 2; }
+  p { margin: 0 0 16px; color: #c3ccd9; }
+  .about p { font-size: 18px; max-width: 42em; }
+  .about p strong { color: var(--text); font-weight: 600; }
+
+  .cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 28px;
+    display: flex; flex-direction: column; transition: border-color .25s, transform .25s;
+  }
+  .card:hover { border-color: #2c3a4f; transform: translateY(-2px); }
+  .card.wide { grid-column: 1 / -1; }
+  .kicker { font-family: var(--mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill { border: 1px solid var(--line); border-radius: 999px; padding: 3px 9px; color: var(--accent); }
+  h3 { font-size: 21px; letter-spacing: -.015em; line-height: 1.25; margin: 0 0 12px; font-weight: 620; }
+  .card p { font-size: 15px; margin-bottom: 12px; }
+  .qmr { margin: 4px 0 14px; padding: 0; list-style: none; font-size: 14.5px; color: #c3ccd9; }
+  .qmr li { display: grid; grid-template-columns: 78px 1fr; gap: 12px; padding: 8px 0; border-top: 1px dashed var(--line); }
+  .qmr li span { font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); padding-top: 3px; }
+  .stack { font-family: var(--mono); font-size: 12px; color: var(--muted); margin-top: auto; padding-top: 10px; }
+  .links { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
+  .links a { font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--accent); border-bottom: 1px solid transparent; }
+  .links a:hover { border-bottom-color: var(--accent); }
+
+  .timeline { border-left: 1px solid var(--line); margin-left: 6px; }
+  .job { position: relative; padding: 0 0 38px 34px; }
+  .job:last-child { padding-bottom: 0; }
+  .job::before { content: ""; position: absolute; left: -5px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 1px solid var(--accent); }
+  .job.now::before { background: var(--accent); box-shadow: 0 0 14px var(--accent); }
+  .when { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .job h3 { margin: 6px 0 2px; }
+  .org { color: var(--accent); font-size: 15px; margin-bottom: 10px; }
+  .job ul { margin: 0; padding-left: 18px; color: #c3ccd9; font-size: 15px; }
+  .job li { margin-bottom: 6px; }
+  .job li::marker { color: #3a475a; }
+
+  .two { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .mini { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+  .mini h3 { font-size: 17px; margin-bottom: 4px; }
+  .mini p { font-size: 14.5px; margin: 0; color: var(--muted); }
+  .mini .when { display: block; margin-bottom: 8px; }
+  .mini a { color: var(--accent); }
+
+  .skills { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; }
+  .srow { display: grid; grid-template-columns: 230px 1fr; gap: 24px; padding: 20px 26px; border-bottom: 1px solid var(--line); background: rgba(12,16,23,.6); }
+  .srow:last-child { border-bottom: 0; }
+  .srow b { font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-weight: 500; padding-top: 4px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chips span { font-size: 13.5px; border: 1px solid var(--line); border-radius: 999px; padding: 5px 12px; color: #d5dce7; }
+
+  .contact { text-align: center; padding: 110px 0; }
+  .contact h2 { font-size: clamp(34px, 5vw, 60px); margin: 14px 0 18px; }
+  .contact p { max-width: 34em; margin: 0 auto 32px; font-size: 18px; }
+  .contact .cta { justify-content: center; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; font-family: var(--mono); font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+  .js .reveal { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s ease; }
+  .js .reveal.in { opacity: 1; transform: none; }
+
+  @media (max-width: 860px) {
+    nav ul { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .hero .wrap.split { grid-template-columns: 1fr; gap: 40px; }
+    .portrait { justify-self: start; order: -1; width: min(260px, 70%); }
+    .tag { left: auto; right: -14px; }
+    .stats { grid-template-columns: repeat(2, 1fr); margin-top: 48px; }
+    .stat:nth-child(2) { border-right: 0; }
+    .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    section { padding: 60px 0; }
+    .head, .body { grid-template-columns: 1fr; gap: 10px; }
+    .head { margin-bottom: 28px; }
+    .body > .col { grid-column: 1; }
+    .cards, .two { grid-template-columns: 1fr; }
+    .srow { grid-template-columns: 1fr; gap: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .js .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .card { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Aroush Elahi, back to top">AROUSH<span>.</span>ELAHI</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="wrap split">
+      <div>
+        <div class="eyebrow"><span class="dot"></span>AI Engineer · Islamabad, Pakistan</div>
+        <h1>Aroush<br><em>Elahi</em></h1>
+        <p class="lede">I build agentic AI systems and retrieval pipelines, and I am working on AI tutors that can teach children where there are no schools.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://www.linkedin.com/in/aroush-elahi-6a9518247/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3V9.75zm6.5 0h3.8v1.54h.05c.53-1 1.83-1.84 3.65-1.84 3.9 0 4.6 2.42 4.6 5.57V21h-4v-5.2c0-1.24-.02-2.84-1.73-2.84s-2 1.35-2 2.75V21h-4V9.75z"/></svg>
+            LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/Aroush-Elahii" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+            GitHub
+          </a>
+          <a class="btn" href="mailto:aroushelahi04@gmail.com">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.6L4.4 7H19.6L12 12.6zM4 8.9V17h16V8.9l-8 5.9-8-5.9z"/></svg>
+            Email
+          </a>
+        </div>
+      </div>
+      <div class="portrait">
+        <img src="aroush-elahi.jpeg" alt="Portrait of Aroush Elahi in front of a bookshelf" width="960" height="1280">
+        <div class="tag"><b>Founder</b> · NET</div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="stats reveal">
+        <div class="stat"><div class="n">4+ yrs</div><div class="l">in software engineering and applied AI</div></div>
+        <div class="stat"><div class="n">100K+</div><div class="l">documents searched with multi-hop GraphRAG in under 2 seconds</div></div>
+        <div class="stat"><div class="n">99.8%</div><div class="l">schema compliance from self-hosted LLM inference</div></div>
+        <div class="stat"><div class="n">70%</div><div class="l">fewer hallucinations in a legal-domain RAG system</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="head reveal"><div class="idx">01 / About</div><h2>Engineering first, with a reason behind it.</h2></div>
+      <div class="body"><div class="col reveal">
+        <p>I am an AI Engineer with a Bachelor of Science in Computer Science from Riphah International University. Since 2022 I have worked on large language model applications: <strong>multi-agent systems, retrieval-augmented generation, knowledge graphs and self-hosted model serving</strong>.</p>
+        <p>My interest is in what happens after the demonstration. I measure whether a system is accurate, how much it costs to run, and whether another system can rely on its output.</p>
+        <p>That practical work now points at one question: <strong>can a small, offline AI tutor give a child in a refugee camp a real education?</strong> I founded NET (Neural Education Technology) to find out, and I want deeper training in artificial intelligence to do it properly.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="research">
+    <div class="wrap">
+      <div class="head reveal"><div class="idx">02 / Research and projects</div><h2>Questions I have worked on.</h2></div>
+      <div class="cards">
+
+        <article class="card wide reveal">
+          <div class="kicker"><span class="pill">In progress</span> Founder · Applied research</div>
+          <h3>NET (Neural Education Technology): AI tutors for places without schools</h3>
+          <p>More than 244 million children are out of school. In conflict zones and refugee camps, food, water and shelter arrive long before teachers do. NET is an AI-powered school in which every subject is taught by a dedicated tutor bot.</p>
+          <ul class="qmr">
+            <li><span>Question</span><div>Can subject-specialist AI tutors teach effectively offline, in a child's native language, on hardware that runs on solar power?</div></li>
+            <li><span>Approach</span><div>Multilingual tutor bots with chat, voice and interactive sessions, designed to run on a low-cost, solar-powered device with no dependence on connectivity.</div></li>
+            <li><span>Status</span><div>Concept and technical architecture defined. Tutor bots and the device are under development.</div></li>
+          </ul>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Independent project · Edge AI</div>
+          <h3>Running a language model fully offline on a Raspberry Pi</h3>
+          <ul class="qmr">
+            <li><span>Question</span><div>Can a useful language model run with no GPU, no cloud and no network?</div></li>
+            <li><span>Method</span><div>Qwen3 1.7B on an ARM CPU with llama.cpp, 4-bit GGUF quantisation, memory-mapped weights, KV-cache tuning and thread pinning, plus an offline RAG pipeline with quantised embeddings and a local vector index.</div></li>
+            <li><span>Result</span><div>A working air-gapped assistant that retrieves and generates entirely on the device. It is the technical basis for NET.</div></li>
+          </ul>
+          <div class="stack">llama.cpp · GGUF · Qwen3 · ARM NEON · offline RAG</div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">University project · Backend engineer · 2024</div>
+          <h3>Cyber Guide: grounded retrieval for legal advice</h3>
+          <ul class="qmr">
+            <li><span>Question</span><div>How far can grounded retrieval reduce hallucination in a specialist legal domain?</div></li>
+            <li><span>Method</span><div>A RAG pipeline with context-aware prompting and an automated ingestion pipeline handling 100+ documents a day, evaluated on a held-out set.</div></li>
+            <li><span>Result</span><div>92% retrieval accuracy and 70% fewer hallucinations, deployed to 5,000+ users.</div></li>
+          </ul>
+          <div class="stack">Python · LangChain · ChromaDB</div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Final-year project · Lead developer · 2024</div>
+          <h3>Neuron Service Tech: an enterprise generative AI support platform</h3>
+          <ul class="qmr">
+            <li><span>Question</span><div>Can a retrieval-augmented language model resolve customer queries reliably at scale?</div></li>
+            <li><span>Method</span><div>A semantic-search RAG pipeline integrated with WhatsApp and websites, evaluated against a curated ground-truth set, with a real-time analytics dashboard.</div></li>
+            <li><span>Result</span><div>95% accuracy on query understanding and 85% first-contact resolution, on a design sized for 10,000+ concurrent conversations.</div></li>
+          </ul>
+          <div class="stack">FastAPI · OpenAI API · LangChain · LangGraph · React</div>
+          <div class="links">
+            <a href="https://github.com/Aroush-Elahii/neuron_service_tech_backend" target="_blank" rel="noopener">Backend code ↗</a>
+            <a href="https://github.com/Aroush-Elahii/nst_frontend" target="_blank" rel="noopener">Frontend code ↗</a>
+          </div>
+        </article>
+
+        <article class="card reveal">
+          <div class="kicker">Co-founder · Zivo · 2026 to present</div>
+          <h3>RoutePilot: route optimisation for delivery fleets</h3>
+          <p>A multi-tenant platform for van fleets in Ireland. A business uploads its orders, the system geocodes each address and optimises routes across the fleet, and drivers follow them in an offline-first mobile app.</p>
+          <p>The core is a combinatorial optimisation problem: multi-vehicle routing under time-window, load, skill and priority constraints, solved with VROOM on OSRM road matrices.</p>
+          <div class="stack">TypeScript · PostgreSQL + PostGIS · VROOM · OSRM · React Native</div>
+          <div class="links"><a href="https://zivo.ie/" target="_blank" rel="noopener">zivo.ie ↗</a></div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="head reveal"><div class="idx">03 / Experience</div><h2>Where I have worked.</h2></div>
+      <div class="body"><div class="col">
+        <div class="timeline">
+          <div class="job now reveal">
+            <div class="when">Oct 2026 — Present</div>
+            <h3>Co-Founder</h3>
+            <div class="org">Zivo (RoutePilot)</div>
+            <ul>
+              <li>Co-building a multi-tenant route-planning platform for delivery van fleets in Ireland.</li>
+              <li>Working with AI coding agents under strict human review: 233 reviewed pull requests in the first 8 days and 4,000+ automated tests.</li>
+            </ul>
+          </div>
+          <div class="job reveal">
+            <div class="when">Apr 2024 — Aug 2026</div>
+            <h3>AI Engineer</h3>
+            <div class="org">Cybex Bolt</div>
+            <ul>
+              <li>Built and delivered agentic AI products from system design to deployment.</li>
+              <li>Implemented Model Context Protocol (MCP) integrations so agents reach tools and data through one standard interface.</li>
+              <li>Deployed self-hosted inference with vLLM and grammar-constrained decoding, reaching 99.8% schema compliance.</li>
+            </ul>
+          </div>
+          <div class="job reveal">
+            <div class="when">Jan 2023 — Mar 2024</div>
+            <h3>Software Engineer</h3>
+            <div class="org">Action Agent</div>
+            <ul>
+              <li>Built multi-agent systems with CrewAI and AutoGen, and cut token costs by 40% with DSPy prompt optimisation.</li>
+              <li>Implemented GraphRAG with knowledge-graph construction for multi-hop reasoning across 100,000+ documents in under 2 seconds.</li>
+              <li>Shipped an AI agent answering queries across WhatsApp and email.</li>
+            </ul>
+          </div>
+          <div class="job reveal">
+            <div class="when">May 2022 — Nov 2022</div>
+            <h3>AI Intern</h3>
+            <div class="org">The Job Matrix</div>
+            <ul><li>Seven-month internship in applied artificial intelligence and machine learning.</li></ul>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="head reveal"><div class="idx">04 / Education and training</div><h2>What I have studied.</h2></div>
+      <div class="body"><div class="col">
+        <div class="two">
+          <div class="mini reveal" style="grid-column: 1 / -1;">
+            <span class="when">2020 — 2024</span>
+            <h3>Bachelor of Science in Computer Science</h3>
+            <p>Riphah International University, Faisalabad, Pakistan. Final-year project: Neuron Service Tech, an enterprise generative AI platform.</p>
+          </div>
+          <div class="mini reveal">
+            <span class="when">Dec 2026</span>
+            <h3>Aspire Leaders Program</h3>
+            <p>Aspire Institute. 40 hours of coursework in leadership, critical thinking, communication and social impact.</p>
+          </div>
+          <div class="mini reveal">
+            <span class="when">Jun 2026</span>
+            <h3>Data Analytics Job Simulation</h3>
+            <p>Deloitte, delivered through Forage. Practical tasks in data analysis and forensic technology.</p>
+          </div>
+          <div class="mini reveal" style="grid-column: 1 / -1;">
+            <span class="when">Languages</span>
+            <h3>English (CEFR B2) · Urdu (mother tongue)</h3>
+            <p>Duolingo English Test, February 2026: overall score 120 of 160. <a href="https://certs.duolingo.com/kx5clfn19hpbq70j" target="_blank" rel="noopener">Verify certificate ↗</a></p>
+          </div>
+        </div>
+      </div></div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="head reveal"><div class="idx">05 / Skills</div><h2>What I work with.</h2></div>
+      <div class="skills reveal">
+        <div class="srow"><b>Generative AI</b><div class="chips"><span>Large language models</span><span>Prompt optimisation (DSPy)</span><span>LLM evaluation</span><span>Constrained decoding</span><span>vLLM</span><span>OpenAI API</span><span>Speech-to-text</span></div></div>
+        <div class="srow"><b>Agentic AI</b><div class="chips"><span>LangGraph</span><span>LangChain</span><span>CrewAI</span><span>AutoGen</span><span>Model Context Protocol</span><span>Function calling</span><span>Multi-agent systems</span></div></div>
+        <div class="srow"><b>Retrieval</b><div class="chips"><span>RAG</span><span>GraphRAG</span><span>Knowledge graphs</span><span>Hybrid search</span><span>Semantic caching</span><span>Vector databases</span><span>ChromaDB</span></div></div>
+        <div class="srow"><b>Engineering</b><div class="chips"><span>Python</span><span>JavaScript</span><span>FastAPI</span><span>Next.js</span><span>Supabase</span><span>Docker</span><span>MLOps pipelines</span><span>Automated testing</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap reveal">
+      <div class="idx">06 / Contact</div>
+      <h2>Let's talk.</h2>
+      <p>I am glad to hear from researchers, educators and engineers working on language models, retrieval, or AI for education.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://www.linkedin.com/in/aroush-elahi-6a9518247/" target="_blank" rel="noopener">Connect on LinkedIn</a>
+        <a class="btn" href="mailto:aroushelahi04@gmail.com">aroushelahi04@gmail.com</a>
+        <a class="btn" href="https://github.com/Aroush-Elahii" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Aroush Elahi</span>
+    <span>Islamabad, Pakistan</span>
+  </div>
+</footer>
+
+<script>
+  document.documentElement.classList.add('js');
+  (function () {
+    var els = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) { els.forEach(function (e) { e.classList.add('in'); }); return; }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (e) { io.observe(e); });
+  })();
+</script>
+</body>
+</html>
